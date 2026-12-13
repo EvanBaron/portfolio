@@ -1,8 +1,14 @@
 .badge {
+  --badge-fill: var(--color-base-03-nomad);
+  --badge-fill-hover: var(--color-base-05-nomad);
+
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
+  background-color: var(--badge-fill);
+  color: var(--color-base-00);
   transition:
     transform 0.2s,
     background-color 0.2s;
@@ -11,23 +17,33 @@
 
 .badge:hover {
   transform: translateY(-2px);
+  background-color: var(--badge-fill-hover);
 }
 
-.badge-icon-monolith {
-  width: 24px;
-  height: 24px;
+.badge-nomad {
+  --badge-fill: var(--color-base-03-nomad);
+  --badge-fill-hover: var(--color-base-05-nomad);
 }
 
-.badge-icon-nomad {
-  width: 24px;
-  height: 24px;
-  color: var(--color-base-05-nomad);
+.badge-monolith {
+  --badge-fill: var(--color-base-03-monolith);
+  --badge-fill-hover: var(--color-base-05-monolith);
 }
 
-.badge-icon-remnant {
+.badge-remnant {
+  --badge-fill: var(--color-base-03-remnant);
+  --badge-fill-hover: var(--color-base-05-remnant);
+}
+
+.badge-outlift {
+  --badge-fill: var(--color-base-03-outlift);
+  --badge-fill-hover: var(--color-base-05-outlift);
+}
+
+.badge-icon {
   width: 24px;
   height: 24px;
-  color: var(--color-base-05-remnant);
+  flex-shrink: 0;
 }
 
 .badge-text {
@@ -37,59 +53,16 @@
 }
 
 @media (max-width: 768px) {
-  .badge-text {
-    font-size: 0.65rem;
+  .badge {
+    padding: 0.4rem 0.6rem;
   }
-  
-  .badge-icon-monolith,
-  .badge-icon-nomad,
-  .badge-icon-remnant {
+
+  .badge-icon {
     width: 20px;
     height: 20px;
   }
 
-  .badge-nomad,
-  .badge-monolith,
-  .badge-remnant {
-    padding: 0.4rem 0.6rem;
+  .badge-text {
+    font-size: 0.65rem;
   }
-}
-
-.badge-nomad {
-  background-color: var(--color-base-03-nomad);
-  padding: 0.5rem 0.75rem;
-}
-
-.badge-nomad:hover {
-  background-color: var(--color-base-02-nomad);
-}
-
-.badge-nomad .badge-text {
-  color: var(--color-base-05-nomad);
-}
-
-.badge-monolith {
-  background-color: var(--color-base-03-monolith);
-  padding: 0.5rem;
-}
-
-.badge-monolith:hover {
-  background-color: var(--color-base-02-monolith);
-}
-
-.badge-monolith .badge-text {
-  color: var(--color-base-05-monolith);
-}
-
-.badge-remnant {
-  background-color: var(--color-base-03-remnant);
-  padding: 0.5rem 0.75rem;
-}
-
-.badge-remnant:hover {
-  background-color: var(--color-base-02-remnant);
-}
-
-.badge-remnant .badge-text {
-  color: var(--color-base-05-remnant);
 }

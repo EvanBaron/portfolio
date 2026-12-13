@@ -201,6 +201,22 @@ section {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
+.image-container-nomad {
+  background-color: var(--color-base-01-nomad);
+}
+
+.image-container-monolith {
+  background-color: var(--color-base-01-monolith);
+}
+
+.image-container-remnant {
+  background-color: var(--color-base-01-remnant);
+}
+
+.image-container-outlift {
+  background-color: var(--color-base-01-outlift);
+}
+
 .image,
 .image-cover {
   width: 100%;
@@ -267,4 +283,42 @@ section {
 
 .social-link-remnant:hover {
   color: var(--color-base-06-remnant);
+}
+
+.text-body-outlift {
+  color: var(--color-base-05-outlift);
+}
+
+.section-title-outlift {
+  color: var(--color-base-05-outlift);
+}
+
+.card-title-outlift {
+  color: var(--color-base-05-outlift);
+}
+
+.card-meta-outlift {
+  color: var(--color-base-06-outlift);
+}
+
+.link-primary-outlift {
+  color: var(--color-base-06-outlift);
+}
+
+.link-primary-outlift:hover {
+  border-bottom-color: var(--color-base-06-outlift);
+}
+
+.decoration-outlift {
+  width: 100%;
+  aspect-ratio: 391/16;
+  color: var(--color-base-06-outlift);
+}
+
+.social-link-outlift {
+  color: var(--color-base-05-outlift);
+}
+
+.social-link-outlift:hover {
+  color: var(--color-base-06-outlift);
 }

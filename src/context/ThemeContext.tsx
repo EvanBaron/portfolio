@@ -1,7 +1,7 @@
 import { createContext, useContext, useState } from 'react'
 import type { ReactNode } from 'react'
 
-export type Theme = 'nomad' | 'monolith' | 'remnant'
+export type Theme = 'nomad' | 'monolith' | 'remnant' | 'outlift'
 
 interface ThemeContextType {
   theme: Theme

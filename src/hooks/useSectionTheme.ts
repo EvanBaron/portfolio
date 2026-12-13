@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { useTheme } from '../context/ThemeContext'
 import type { Theme } from '../context/ThemeContext'
+import { useTheme } from '../context/ThemeContext'
 
 export function useSectionTheme(themeName: Theme) {
   const { setTheme } = useTheme()
@@ -15,7 +15,7 @@ export function useSectionTheme(themeName: Theme) {
           }
         })
       },
-      { threshold: 0.5 },
+      { rootMargin: '-50% 0px -50% 0px', threshold: 0 },
     )
 
     if (ref.current) {

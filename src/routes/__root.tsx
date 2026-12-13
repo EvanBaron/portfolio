@@ -1,4 +1,4 @@
-import '../styles.css'
+import { ThemeProvider } from '@/context/ThemeContext'
 import {
   HeadContent,
   Link,
@@ -8,7 +8,7 @@ import {
 import GrainOverlay from '../components/GrainOverlay'
 import Header from '../components/Header'
 import LoadingScreen from '../components/LoadingScreen'
-import { ThemeProvider } from '@/context/ThemeContext'
+import '../styles.css'
 
 export const Route = createRootRoute({
   head: () => ({

@@ -35,6 +35,9 @@ export default function Header() {
           <a href="#hero" className="menu-link" onClick={closeMenu}>
             Home
           </a>
+          <a href="#outlift" className="menu-link" onClick={closeMenu}>
+            Outlift
+          </a>
           <a href="#projects" className="menu-link" onClick={closeMenu}>
             Projects
           </a>

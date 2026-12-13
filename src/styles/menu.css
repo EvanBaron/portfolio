@@ -187,3 +187,31 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+.nav-absolute.outlift .menu-btn {
+  color: var(--color-base-05-outlift);
+}
+
+.nav-absolute.outlift .menu-btn:hover {
+  background-color: var(--color-base-02-outlift);
+}
+
+.menu-overlay.outlift {
+  background-color: var(--color-base-01-outlift);
+}
+
+.menu-overlay.outlift .menu-link {
+  color: var(--color-base-05-outlift);
+}
+
+.menu-overlay.outlift .menu-link:hover {
+  color: var(--color-base-06-outlift);
+}
+
+.menu-overlay.outlift .close-btn {
+  color: var(--color-base-05-outlift);
+}
+
+.menu-overlay.outlift .close-btn:hover {
+  background-color: var(--color-base-02-outlift);
+}

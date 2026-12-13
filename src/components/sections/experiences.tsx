@@ -32,7 +32,7 @@ export default function ExperienceSection({ theme }: { theme: Theme }) {
         </div>
 
         <div className="experience-content-grid">
-          <div className="image-container">
+          <div className={`image-container image-container-${theme}`}>
             <img src="/macif-screen.png" className="image" />
           </div>
 

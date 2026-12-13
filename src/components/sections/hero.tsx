@@ -70,9 +70,9 @@ export default function HeroSection({ theme }: { theme: Theme }) {
       </FadeInSection>
 
       <a
-        href="#projects"
+        href="#outlift"
         className={`scroll-cue scroll-cue-${theme}`}
-        aria-label="Scroll to skills"
+        aria-label="Scroll to Outlift"
       >
         <span className="scroll-cue-icon">
           <ChevronDown size={28} />

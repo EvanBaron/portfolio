@@ -32,7 +32,7 @@ export default function ProjectCard({
 
       {meta && <p className={`card-meta card-meta-${theme}`}>{meta}</p>}
 
-      <div className="image-container">
+      <div className={`image-container image-container-${theme}`}>
         {themedIllustration ? (
           <Illustration
             name={imageSrc.replace(/^\//, '').replace(/\.svg$/, '')}
