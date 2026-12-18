@@ -34,7 +34,7 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Climate+Crisis&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Climate+Crisis&family=IBM+Plex+Mono:wght@400;500&display=swap',
       },
     ],
   }),
@@ -64,7 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             z-index: 9999;
             transition: opacity 0.6s ease-in-out, visibility 0.6s;
           }
-          .loading-screen.exit { opacity: 0; visibility: hidden; }
+          .loading-screen.is-leaving { opacity: 0; visibility: hidden; }
         `,
           }}
         />

@@ -1,45 +1,68 @@
-import Illustration from './Illustration'
-import Badge from './Badge'
 import type { Category } from '@/data/tech'
-import type { Theme } from '@/context/ThemeContext'
+import type { CSSProperties } from 'react'
+import { BADGE_LINKS } from './Badge'
+import Illustration from './Illustration'
+
+const PLATE_IMAGES = [
+  '/surreal/spiral-monolith.webp',
+  '/surreal/glassroom-monolith.webp',
+  '/surreal/pool_lanes-monolith.webp',
+  '/surreal/moon-monolith.webp',
+  '/surreal/fogtrees-monolith.webp',
+]
 
 export type CategoryProps = {
-  title: string
   categories: Array<Category>
-  theme: Theme
 }
 
-export default function TechCategory({
-  title,
-  categories,
-  theme,
-}: CategoryProps) {
+export default function TechCategory({ categories }: CategoryProps) {
   return (
-    <div>
-      <div className="section-title-wrapper">
-        <h2 className={`section-title section-title-${theme}`}>{title}</h2>
-        <Illustration name="decoration" className={`decoration-${theme}`} />
-      </div>
-
-      <div className="categories-container">
-        {categories.map((category) => (
-          <div key={category.title} className="category-group">
-            <h3 className={`category-title category-title-${theme}`}>
-              {category.title}
-            </h3>
-            <div className="badges-container">
-              {category.items.map((item) => (
-                <Badge
-                  key={item.name}
-                  name={item.name}
-                  label={item.label}
-                  theme={theme}
-                />
-              ))}
-            </div>
+    <div className="plates">
+      {categories.map((category, index) => (
+        <div
+          key={category.title}
+          className="plate"
+          style={{ '--i': index } as CSSProperties}
+        >
+          <div className="plate-thumb">
+            <img
+              src={PLATE_IMAGES[index % PLATE_IMAGES.length]}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
+            <span className="fig">fig. {String.fromCharCode(97 + index)}</span>
           </div>
-        ))}
-      </div>
+          <h3 className="plate-title">{category.title}</h3>
+          <ul className="plate-list">
+            {category.items.map((item) => {
+              const href = BADGE_LINKS[item.name]
+              const content = (
+                <>
+                  <Illustration name={item.name} className="plate-icon" />
+                  {item.label}
+                </>
+              )
+              return (
+                <li key={item.name}>
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${item.label} website (opens in a new tab)`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    content
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   )
 }

@@ -1,66 +1,112 @@
 .loading-screen {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: var(--color-base-00);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  inset: 0;
   z-index: 9999;
-  transition: opacity 0.6s ease-in-out, visibility 0.6s;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 55%, #30302e 0%, transparent 70%),
+    var(--color-base-00);
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s;
 }
 
-.loading-screen.exit {
+.loader-door {
+  position: relative;
+  width: clamp(110px, 14vw, 170px);
+  aspect-ratio: 584 / 784;
+  perspective: 700px;
+  filter: drop-shadow(0 24px 30px #000c);
+  transform-origin: 50.7% 52.9%;
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+.loader-sky,
+.loader-leaf,
+.loader-light {
+  position: absolute;
+  left: 17.47%;
+  top: 12.76%;
+  width: 66.44%;
+  height: 80.36%;
+}
+
+.loader-sky,
+.loader-leaf {
+  object-fit: cover;
+}
+
+.loader-casing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loader-light {
+  top: auto;
+  bottom: 6.88%;
+  height: 4px;
+  background: #f2fbfc;
+  box-shadow:
+    0 -4px 14px 3px #c7d6dbcc,
+    0 -10px 34px 8px #1aaaa966;
+  animation: light-breathe 2.4s ease-in-out infinite;
+}
+
+.loader-leaf {
+  filter: brightness(0.72);
+  transform-origin: 0 50%;
+  transition:
+    transform 0.9s cubic-bezier(0.3, 0.7, 0.3, 1),
+    filter 0.9s ease;
+}
+
+.is-opening .loader-leaf,
+.is-leaving .loader-leaf {
+  transform: rotateY(-70deg);
+  filter: brightness(0.55);
+}
+
+.is-opening .loader-light,
+.is-leaving .loader-light {
+  opacity: 0;
+  animation: none;
+}
+
+.is-leaving .loader-door {
+  transform: scale(9);
+}
+
+.is-leaving {
   opacity: 0;
   visibility: hidden;
 }
 
-.loader-container {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.loader-logo {
-  width: 60px;
-  height: 60px;
-  z-index: 2;
-  animation: pulse 2s infinite ease-in-out;
-}
-
-.loader-ring {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 2px solid transparent;
-  border-top-color: var(--color-base-06-nomad);
-  border-radius: 50%;
-  animation: spin 1.5s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pulse {
+@keyframes light-breathe {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.8;
+    opacity: 0.35;
   }
   50% {
-    transform: scale(1.1);
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-light {
+    animation: none;
+    opacity: 0.8;
+  }
+
+  .loader-leaf,
+  .loader-door {
+    transition: none;
+  }
+
+  .is-leaving .loader-door {
+    transform: none;
   }
 }
 

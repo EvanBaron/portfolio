@@ -1,0 +1,245 @@
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-loaded]) .hero-moon,
+  html:not([data-loaded]) .hero-door-group,
+  html:not([data-loaded]) .hero-title > span {
+    opacity: 0;
+  }
+
+  html[data-loaded] .hero-moon {
+    animation: moon-rise 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
+
+  html[data-loaded] .hero-door {
+    transform-origin: 50% 100%;
+    animation: door-appear 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  }
+
+  html[data-loaded] .hero-door-shadow {
+    animation: fade-in 0.8s ease 1.3s both;
+  }
+
+  html[data-loaded] .hero-fig {
+    animation: fade-in 0.8s ease 1.6s both;
+  }
+
+  html[data-loaded] .hero-title > span {
+    animation: line-surface 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  html[data-loaded] .hero-title > span:nth-child(1) {
+    animation-delay: 0.25s;
+  }
+
+  html[data-loaded] .hero-title > span:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+
+  .exhibit-sea .frame {
+    transform-origin: 50% -260px;
+  }
+
+  .exhibit-sea .exhibit-frame-col.is-visible .frame {
+    animation: frame-swing 2.6s cubic-bezier(0.3, 0.6, 0.4, 1) 0.2s both;
+  }
+
+  .exhibit-pool .exhibit-frame-col.is-visible .frame {
+    animation: easel-settle 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+
+  .exhibit-frame-col.is-visible .frame-tape {
+    animation: tape-stick 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.2s both;
+  }
+
+  .experience-window.is-visible .window-pane {
+    animation: light-on 1.6s linear 0.5s both;
+  }
+
+  .experience-window.is-visible .window-screen {
+    animation: screen-on 1.6s linear 0.5s both;
+  }
+
+  .is-visible > .plates .plate {
+    animation: plate-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+  }
+
+  .portrait.is-visible .portrait-label {
+    animation: tape-stick 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.9s both;
+  }
+
+  .menu-overlay.open .menu-link {
+    animation: room-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    .scene-bg {
+      animation: bg-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    .hero-moon {
+      animation-name: moon-rise, moon-sink;
+      animation-duration: 1.8s, auto;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), linear;
+      animation-delay: 0.15s, 0s;
+      animation-fill-mode: both, both;
+      animation-timeline: auto, view();
+      animation-range: normal, exit;
+    }
+
+    html:not([data-loaded]) .hero-moon {
+      animation: none;
+    }
+
+    .closing-stairs {
+      animation: stairs-climb linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes moon-rise {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+
+@keyframes moon-sink {
+  to {
+    translate: 0 140px;
+  }
+}
+
+@keyframes door-appear {
+  from {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+}
+
+@keyframes line-surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+
+@keyframes frame-swing {
+  0% {
+    opacity: 0;
+    transform: rotate(5deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  35% {
+    transform: rotate(-3deg);
+  }
+  55% {
+    transform: rotate(1.6deg);
+  }
+  75% {
+    transform: rotate(-0.7deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes easel-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes tape-stick {
+  from {
+    opacity: 0;
+    transform: rotate(12deg) scale(1.15);
+  }
+}
+
+@keyframes light-on {
+  0% {
+    box-shadow:
+      0 0 0 1px #1a1a1a,
+      30px 30px 60px #000b;
+  }
+  8%,
+  14%,
+  22% {
+    box-shadow:
+      0 0 0 1px #1a1a1a,
+      0 0 80px #1aaaa955,
+      30px 30px 60px #000b;
+  }
+  11%,
+  18% {
+    box-shadow:
+      0 0 0 1px #1a1a1a,
+      30px 30px 60px #000b;
+  }
+}
+
+@keyframes screen-on {
+  0%,
+  11%,
+  18% {
+    filter: brightness(0.25);
+  }
+  8%,
+  14%,
+  22%,
+  100% {
+    filter: none;
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes room-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes bg-drift {
+  from {
+    translate: 0 -5%;
+    scale: 1.12;
+  }
+  to {
+    translate: 0 5%;
+    scale: 1.12;
+  }
+}
+
+@keyframes stairs-climb {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

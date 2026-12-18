@@ -1,30 +1,28 @@
-import Badge from '../Badge'
-import Illustration from '../Illustration'
-import FadeInSection from '../FadeInSection'
-import { useSectionTheme } from '@/hooks/useSectionTheme'
-import { outliftBadges } from '@/data/outlift'
 import type { Theme } from '@/context/ThemeContext'
+import { outliftBadges } from '@/data/outlift'
+import { useSectionTheme } from '@/hooks/useSectionTheme'
+import Badge from '../Badge'
+import FadeInSection from '../FadeInSection'
+import SceneBackground from '../SceneBackground'
 
 export default function OutliftSection({ theme }: { theme: Theme }) {
   const ref = useSectionTheme(theme)
 
   return (
-    <section id="outlift" ref={ref}>
-      <FadeInSection>
-        <div className="section-title-wrapper">
-          <h2 className={`section-title section-title-${theme}`}>Outlift</h2>
-          <Illustration name="decoration" className={`decoration-${theme}`} />
-        </div>
-      </FadeInSection>
+    <section id="outlift" className="scene outlift" ref={ref}>
+      <SceneBackground src="/surreal/pool_indoor-outlift.webp" />
 
-      <div className="outlift-intro">
-        <FadeInSection delay="150ms" className="outlift-intro-text">
-          <p className={`card-meta card-meta-${theme}`}>
-            Founder & CEO, Baryonic · Building the Outlift ecosystem since
+      <div className="scene-wrap outlift-grid">
+        <FadeInSection className="outlift-text">
+          <h2 className="scene-title">
+            Outlift
+          </h2>
+          <p className="meta">
+            Founder & CEO, Baryonic - Building the Outlift ecosystem since
             Summer 2025
           </p>
 
-          <p className={`text-body text-body-${theme}`}>
+          <p>
             <a
               href="https://outlift.app"
               className={`link-primary link-primary-${theme}`}
@@ -44,7 +42,7 @@ export default function OutliftSection({ theme }: { theme: Theme }) {
             not fully implemented yet.
           </p>
 
-          <p className={`text-body text-body-${theme}`}>
+          <p>
             Alongside it sit two shared libraries (Outlift-components,
             Outlift-services) and the live Outlift-website; Outlift for coaches
             is in active development to integrate with Workouts next, with
@@ -62,13 +60,32 @@ export default function OutliftSection({ theme }: { theme: Theme }) {
               />
             ))}
           </div>
+
+          <a
+            className="scene-button"
+            href="https://outlift.app"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit outlift.app →
+          </a>
         </FadeInSection>
 
-        <FadeInSection delay="300ms" className="outlift-hero-image">
+        <FadeInSection delay="200ms" className="outlift-phones">
           <img
+            className="outlift-phones-float"
             src="/outlift/hero-fan.webp"
             alt="Outlift Workouts on three phones: the home screen with today's workout, a training cycle and the progress dashboard"
           />
+          <img
+            className="outlift-phones-reflect"
+            src="/outlift/hero-fan.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <span className="fig">
+            fig. 1 - three phones hovering over the deep end
+          </span>
         </FadeInSection>
       </div>
     </section>

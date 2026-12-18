@@ -6,6 +6,8 @@ export type BadgeData = {
   label: string
 }
 
+export type Backdrop = 'sea' | 'pool'
+
 export type Project = {
   title: string
   imageSrc: string
@@ -14,6 +16,8 @@ export type Project = {
   meta?: ReactNode
   gallery?: Array<string>
   themedIllustration?: boolean
+  backdrop?: Backdrop
+  caption?: string
 }
 
 export const projects: Array<Project> = [
@@ -21,7 +25,8 @@ export const projects: Array<Project> = [
     title: 'Kast',
     imageSrc: '/kast-visual.svg',
     themedIllustration: true,
-    meta: 'Solo project · Nov 2025 – present · on hold, engine rewrite incoming',
+    caption: 'do you remember making this?',
+    meta: 'Solo project · Nov 2025 to present - on hold, engine rewrite incoming',
     description: (theme) => (
       <>
         <a
