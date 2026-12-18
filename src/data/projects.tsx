@@ -23,7 +23,7 @@ export type Project = {
 export const projects: Array<Project> = [
   {
     title: 'Kast',
-    imageSrc: '/kast-visual.svg',
+    imageSrc: '/icons/kast-visual.svg',
     themedIllustration: true,
     caption: 'do you remember making this?',
     meta: 'Solo project · Nov 2025 to present - on hold, engine rewrite incoming',

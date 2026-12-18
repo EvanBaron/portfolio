@@ -17,7 +17,7 @@ export default function Illustration({
   if (raw) {
     return (
       <img
-        src={`/${name}.svg`}
+        src={`/icons/${name}.svg`}
         alt={name}
         className={className}
         style={style}
@@ -26,8 +26,8 @@ export default function Illustration({
     )
   } else {
     const maskStyle = {
-      maskImage: `url('/${name}.svg')`,
-      WebkitMaskImage: `url('/${name}.svg')`,
+      maskImage: `url('/icons/${name}.svg')`,
+      WebkitMaskImage: `url('/icons/${name}.svg')`,
       WebkitMaskRepeat: 'no-repeat',
       maskSize: 'contain',
       WebkitMaskSize: 'contain',

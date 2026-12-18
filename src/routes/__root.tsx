@@ -26,7 +26,7 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: 'icon', type: 'image/svg+xml', href: '/ebaron.svg' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/icons/ebaron.svg' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',

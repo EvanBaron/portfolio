@@ -63,7 +63,7 @@ export default function Exhibit({
               {project.themedIllustration ? (
                 <Illustration
                   name={project.imageSrc
-                    .replace(/^\//, '')
+                    .replace(/^.*\//, '')
                     .replace(/\.svg$/, '')}
                   className="frame-illustration"
                   color={`var(--color-base-06-${theme})`}
