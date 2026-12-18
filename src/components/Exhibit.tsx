@@ -48,7 +48,7 @@ export default function Exhibit({
     <article
       className={`exhibit ${isEven ? 'exhibit-even' : 'exhibit-odd'} exhibit-${backdrop}`}
     >
-      <SceneBackground src={scene} />
+      <SceneBackground src={scene} mosh />
       {heading}
 
       <div className="scene-wrap exhibit-grid">

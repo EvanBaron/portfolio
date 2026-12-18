@@ -14,6 +14,7 @@ export default function ClosingSection({ theme }: { theme: Theme }) {
       <SceneBackground
         src="/surreal/clouds-remnant.webp"
         alt="Cumulus clouds seen from above"
+        mosh
       />
       <div className="closing-stairs" aria-hidden="true">
         <img src="/surreal/spiral-remnant.webp" alt="" loading="lazy" />

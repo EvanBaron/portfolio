@@ -11,7 +11,7 @@ export default function TechSection({ theme }: { theme: Theme }) {
     <section id="tech" className="scene tech" ref={ref}>
       <div className="scene-wrap">
         <FadeInSection className="tech-head">
-          <h2 className="scene-title">
+          <h2 className="scene-title" data-mosh-text>
             Skills
           </h2>
           <span className="fig">

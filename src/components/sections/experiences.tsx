@@ -42,6 +42,7 @@ export default function ExperienceSection({ theme }: { theme: Theme }) {
               target="_blank"
               rel="noreferrer"
               className={link}
+              data-mosh-text
             >
               Macif
             </a>
@@ -51,6 +52,7 @@ export default function ExperienceSection({ theme }: { theme: Theme }) {
               target="_blank"
               rel="noreferrer"
               className={link}
+              data-mosh-text
             >
               Figma
             </a>

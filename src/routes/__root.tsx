@@ -8,6 +8,7 @@ import {
 import GrainOverlay from '../components/GrainOverlay'
 import Header from '../components/Header'
 import LoadingScreen from '../components/LoadingScreen'
+import TextMosh from '../components/TextMosh'
 import '../styles.css'
 
 export const Route = createRootRoute({
@@ -72,6 +73,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <LoadingScreen />
         <GrainOverlay />
+        <TextMosh />
         <ThemeProvider>
           <Header />
           {children}

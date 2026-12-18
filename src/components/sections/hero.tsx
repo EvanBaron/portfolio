@@ -14,6 +14,7 @@ export default function HeroSection({ theme }: { theme: Theme }) {
         src="/surreal/fogroad-monolith.webp"
         alt="A foggy country road at dusk with a bare tree"
         eager
+        mosh
       />
       <img
         src="/surreal/moon-disc.webp"

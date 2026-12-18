@@ -14,7 +14,7 @@ export default function OutliftSection({ theme }: { theme: Theme }) {
 
       <div className="scene-wrap outlift-grid">
         <FadeInSection className="outlift-text">
-          <h2 className="scene-title">
+          <h2 className="scene-title" data-mosh-text>
             Outlift
           </h2>
           <p className="meta">

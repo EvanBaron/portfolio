@@ -46,6 +46,7 @@ export default function AboutSection({ theme }: { theme: Theme }) {
             <a
               href="https://gitlab.com/prs_c2_g4/projet-ocr"
               className={link}
+              data-mosh-text
             >
               Optical Character Recognition system
             </a>{' '}
@@ -57,7 +58,7 @@ export default function AboutSection({ theme }: { theme: Theme }) {
             hypertrophy, strength building, and long-term health. This personal
             obsession with tracking and improving performance was what led me to
             create{' '}
-            <a href="https://Outlift.app" className={link}>
+            <a href="https://Outlift.app" className={link} data-mosh-text>
               Outlift
             </a>
             , it is the bridge between my love for fitness and my skills in

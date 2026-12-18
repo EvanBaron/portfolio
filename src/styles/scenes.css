@@ -26,6 +26,18 @@ section.scene {
   object-fit: cover;
 }
 
+/* Datamosh trail canvas: sits on the photo; `hidden` (display: none) between bursts. */
+.scene-mosh[hidden] {
+  display: none;
+}
+
+/* Title trail canvas, placed over the title in page coordinates by TextMosh. */
+.text-mosh {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
 .scene::after {
   content: '';
   position: absolute;
