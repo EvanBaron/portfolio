@@ -588,54 +588,51 @@ section.scene {
   align-items: center;
 }
 
-.title-s-container {
-  position: relative;
-  display: inline-block;
-}
-
-.scene-title:has(.title-s-container) {
-  white-space: nowrap;
-  font-size: clamp(30px, 3.7vw, 52px);
-}
-
-.title-cross-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1em;
-  height: 1em;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.title-cross-icon-nomad {
-  color: var(--color-base-06-nomad);
-}
-
-.title-cross-icon-monolith {
-  color: var(--color-base-06-monolith);
-}
-
-.title-cross-icon-remnant {
-  color: var(--color-base-06-remnant);
-}
-
 .experience-text {
   display: grid;
   gap: 16px;
   max-width: 560px;
 }
 
+.experience-heading {
+  justify-self: start;
+  margin-bottom: 8px;
+}
+
+.experience-heading .scene-title {
+  white-space: nowrap;
+  font-size: clamp(30px, 3.7vw, 52px);
+}
+
+.experience-heading .experience-underline {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.experience-text .experience-divider-alt {
+  width: 100%;
+  aspect-ratio: 1060/14;
+  margin-top: 16px;
+}
+
 .experience-company {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 12px;
+  gap: 12px;
+}
+
+.experience-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
 }
 
 .experience-logo {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
 }
 
 .experiences .meta {

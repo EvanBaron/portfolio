@@ -15,20 +15,40 @@ export default function ExperienceSection({ theme }: { theme: Theme }) {
 
       <div className="scene-wrap experiences-grid">
         <FadeInSection className="experience-text">
-          <h2 className="scene-title">
-            Experience
-            <span className="title-s-container">
-              s
-              <Illustration
-                name="cross"
-                className={`title-cross-icon title-cross-icon-${theme}`}
-              />
-            </span>
-          </h2>
+          <div className="experience-heading">
+            <h2 className="scene-title">Experiences</h2>
+            <Illustration
+              name="decoration"
+              className={`experience-underline decoration-${theme}`}
+              aria-hidden="true"
+            />
+          </div>
+
+          <div className="experience-company">
+            <h3 className="experience-name">EPITA</h3>
+          </div>
+
+          <p className="meta">
+            Teaching Assistant (ACDC) - Preparatory Cycle - 2026 to present
+          </p>
+
+          <p>
+            Assisting preparatory cycle students at{' '}
+            <a
+              href="https://www.epita.fr/"
+              target="_blank"
+              rel="noreferrer"
+              className={link}
+              data-mosh-text
+            >
+              EPITA
+            </a>{' '}
+            in programming and NTS courses, and supervising programming exams.
+          </p>
 
           <div className="experience-company">
             <Illustration name="macif" className="experience-logo" raw />
-            <h3 className="placard-title">MACIF</h3>
+            <h3 className="experience-name">MACIF</h3>
           </div>
 
           <p className="meta">
