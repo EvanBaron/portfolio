@@ -52,10 +52,9 @@ export default function HeroSection({ theme }: { theme: Theme }) {
       </div>
 
       <FadeInSection className="scene-wrap hero-content">
-        <p className="hero-intro">Hello, I am Evan Baron, and I'm</p>
         <h1 className="hero-title">
-          <span>Just a</span>
-          <span>Student</span>
+          <span>Evan</span>
+          <span>Baron</span>
         </h1>
 
         <div className="hero-row">
